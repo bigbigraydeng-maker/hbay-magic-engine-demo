@@ -1,0 +1,6 @@
+# Price-watch dashboard: keep out of search engines (noindex via header + meta tag in the page).
+/price-watch-2e03e901
+  X-Robots-Tag: noindex, nofollow, noarchive
+/price-watch-2e03e901/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Referrer-Policy: no-referrer
