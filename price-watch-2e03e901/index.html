@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>HBay 奥克兰超市水价看板 · Magic Engine 情报官</title>
+<style>
+:root{--blue:#1D95D4;--pink:#E8559F;--ink:#1c2733;--mute:#6b7785;--line:#e3e8ee;--bg:#f4f7fa;--card:#fff;
+--up:#c62828;--down:#1a7f37;--promo:#1f4fa3;--pns:#e8a200;--nw:#0f766e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+header{background:linear-gradient(120deg,#0b3b57,#1D95D4);color:#fff;padding:22px 20px 18px}
+.wrap{max-width:1180px;margin:0 auto}
+.brand{font-size:13px;letter-spacing:.08em;opacity:.85}
+h1{margin:4px 0 6px;font-size:24px}
+.sub{font-size:14px;opacity:.95}
+.sub b{font-weight:600}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:10px 20px;font-size:14px}
+select{font:inherit;padding:6px 8px;border:1px solid #c9d2dc;border-radius:6px;background:#fff;max-width:100%}
+.legend{color:var(--mute);font-size:13px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:4px}
+.dash{display:inline-block;width:18px;border-top:2px dashed #888;vertical-align:middle;margin-right:4px}
+.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--mute)}.promo{color:var(--promo)}
+main{padding:18px 20px 40px}
+h2{font-size:19px;margin:28px 0 4px;display:flex;align-items:center;gap:8px}
+h2 small{font-weight:400;color:var(--mute);font-size:13px}
+.note{color:var(--mute);font-size:13px;margin:0 0 12px}
+.summary{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 0}
+.pill{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:140px}
+.pill .n{font-size:22px;font-weight:700}.pill .t{font-size:12px;color:var(--mute)}
+table{border-collapse:collapse;width:100%}
+.watch{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:auto}
+.watch th,.watch td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-size:14px}
+.watch th{font-size:12px;color:var(--mute);font-weight:500;background:#fafcfe}
+.watch th:first-child,.watch td:first-child{text-align:left}
+.watch tr:last-child td{border-bottom:0}
+.watch tr.sec td{background:#eef5fa;color:#34506a;font-weight:600;text-align:left;font-size:13px}
+.watch a{color:inherit;text-decoration:none;border-bottom:1px dotted #9ab}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px;scroll-margin-top:70px}
+.card h3{margin:0;font-size:16px}
+.card .cap{color:var(--mute);font-size:12px;margin-bottom:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cols.one{grid-template-columns:1fr}
+.blk{border-left:3px solid var(--c);padding-left:8px}
+.blk .ban{font-size:12px;color:var(--mute)}
+.blk .px{font-size:26px;font-weight:700;line-height:1.15}
+.blk .chg{font-size:13px;font-weight:600}
+.blk .meta{font-size:12px;color:var(--mute);margin-top:2px}
+.blk .pm{font-size:12px;color:var(--promo);margin-top:2px}
+.vs{font-size:12px;color:#34506a;background:#f1f6fb;border-radius:6px;padding:4px 8px;margin-top:8px}
+svg.ch{width:100%;height:auto;display:block;margin-top:8px;touch-action:pan-y}
+.tip{position:fixed;z-index:20;pointer-events:none;background:#12202e;color:#fff;border-radius:6px;padding:6px 9px;font-size:12px;line-height:1.5;display:none;white-space:nowrap}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--blue);font-size:13px;padding:4px 0}
+.stbl{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:8px;margin-top:4px}
+.stbl table{font-size:12px}
+.stbl th,.stbl td{padding:4px 7px;border-bottom:1px solid #eef2f6;text-align:right;white-space:nowrap}
+.stbl th{position:sticky;top:0;background:#f6f9fc;color:var(--mute);font-weight:500}
+.stbl th:first-child,.stbl td:first-child{text-align:left}
+.stbl td.chg1{background:#fff7e0}
+.stbl td.na{color:#aab4bf}
+.chips{display:flex;gap:8px;margin:6px 0 10px;flex-wrap:wrap}
+.chip{border:1px solid #c9d2dc;border-radius:99px;padding:3px 12px;font-size:13px;background:#fff;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;margin-bottom:10px}
+.day>summary{color:var(--ink);font-weight:600;font-size:15px;padding:8px 0}
+.day>summary span{font-weight:400;color:var(--mute);font-size:13px;margin-left:8px}
+.ev{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid #eef2f6;font-size:14px;flex-wrap:wrap}
+.badge{font-size:12px;border-radius:5px;padding:1px 7px;color:#fff;white-space:nowrap}
+.b-r{background:var(--up)}.b-g{background:var(--down)}.b-b{background:var(--promo)}
+.ev .who{color:var(--mute);font-size:13px}
+.empty{color:var(--mute);padding:8px 0;font-size:14px}
+footer{color:var(--mute);font-size:12px;padding:10px 20px 40px;border-top:1px solid var(--line);background:#fff}
+footer p{margin:4px 0}
+#err{display:none;background:#fff3f3;border:1px solid #f1b5b5;color:#8a1c1c;border-radius:10px;padding:12px 14px;margin:14px 0}
+/* 重点关注：HBay 600ml 和 1.5L 未上架门店 */
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.lcard{background:var(--card);border:1px solid #f0d9b5;border-top:4px solid #e07b00;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column}
+.lcard h3{margin:0 0 4px;font-size:16px}
+.lbig{font-size:15px;margin:2px 0 4px}
+.lbig b{font-size:26px;color:#1f4fa3}
+.lbig .miss{color:var(--up);font-weight:700;margin-left:8px}
+.lprog{background:#eef2f6;border-radius:4px;height:8px;margin:2px 0 8px;overflow:hidden}
+.lprog div{background:#1f4fa3;height:8px;border-radius:4px}
+.lban{font-size:14px;margin:4px 0}
+.lban .bn{font-weight:600}
+.lchg{font-size:13px;color:#444;margin-top:6px;padding-top:6px;border-top:1px dashed #eee0cc}
+.ltrend{margin-top:auto;padding-top:8px}
+.ltrend .cap{font-size:12px;color:var(--mute)}
+@media(max-width:560px){h1{font-size:20px}.grid{grid-template-columns:1fr}.blk .px{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">MAGIC ENGINE 情报官</div>
+  <h1>HBay 奥克兰超市水价看板</h1>
+  <div class="sub" id="hdr">正在加载数据…</div>
+  <div class="summary" id="summary"></div>
+</div></header>
+<div class="bar"><div class="wrap">
+  <label>门店范围：<select id="storeSel"></select></label>
+  <span class="legend">
+    <span><span class="dot" style="background:var(--pns)"></span>Pak'nSave</span>
+    <span><span class="dot" style="background:var(--nw)"></span>New World</span>
+    <span class="up">红色 = 涨价</span><span class="down">绿色 = 降价</span>
+    <span><span class="dash"></span>虚线 = 对应的 HBay 规格</span>
+  </span>
+</div></div>
+<main class="wrap">
+  <div id="err"></div>
+  <section id="listingSec">
+  <h2 id="listingTitle" style="margin-top:6px">重点关注：HBay 600ml 和 1.5L 未上架门店 <small>每天更新，与每天邮件里的同一块一致</small></h2>
+  <p class="note" id="listingNote">「未上架」指这家店的网店里没有这个商品，门店货架上有没有货，线上看不出来。</p>
+  <div class="lgrid" id="listingGrid"></div>
+  </section>
+
+  <h2>行情总览 <small>每个规格的「常见价」= 多数门店的货架价，较前一天</small></h2>
+  <div class="watch" id="watch"></div>
+
+  <h2>一、HBay 自己的水 <small id="ownCap"></small></h2>
+  <p class="note">价格 = 货架价。涨价标红、降价标绿，和每天的邮件一致。点开「各门店价格」可看每家店每天的价格。</p>
+  <div class="grid" id="ownGrid"></div>
+
+  <h2>二、竞品 <small>每款对比 HBay 的一个规格</small></h2>
+  <div class="grid" id="compGrid"></div>
+
+  <h2>三、每日变动日志 <small>与每天邮件里的「今日变动」一致</small></h2>
+  <div class="chips" id="chips"></div>
+  <div id="log"></div>
+</main>
+<footer><div class="wrap">
+  <p>价格来自 Pak'nSave 和 New World 各门店的线上价格（奥克兰 <span id="fstores">50</span> 家门店），每天早上 8:30 左右抓取一次，每个日期取当天最后一次。不含实体店内的临时促销，仅供参考。</p>
+  <p>某店某规格显示「未上架」，指当天线上没有该商品，不代表门店永久不卖。数据更新：<span id="fupd">—</span>（新西兰时间）。</p>
+  <p>Magic Engine 情报官 · 仅供 HBay Water 内部使用，未对搜索引擎开放。</p>
+</div></footer>
+<div class="tip" id="tip"></div>
+<script>
+"use strict";
+/* 数据来源：先取线上数据分支（每天自动更新），同时取本目录里的 data.json 快照，用日期更新的那份 */
+var DATA_URLS=[
+  "https://raw.githubusercontent.com/bigbigraydeng-maker/hbay-magic-engine-demo/price-watch-data/data.json",
+  "./data.json"
+];
+var COL={paknsave:"#e8a200",newworld:"#0f766e"};
+var BNAME={paknsave:"Pak'nSave",newworld:"New World"};
+var D=null, SEL="all";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(v){return v==null?"—":"$"+Number(v).toFixed(2)}
+var WK=["日","一","二","三","四","五","六"];
+function pd(d){var a=d.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
+function cnDate(d){var x=pd(d);return (x.getMonth()+1)+"月"+x.getDate()+"日（周"+WK[x.getDay()]+"）"}
+function shortDate(d){var x=pd(d);return (x.getMonth()+1)+"/"+x.getDate()}
+
+/* ---------- 门店筛选 ---------- */
+function storeSet(){ // 返回 Set<storeIdx>
+  var s=new Set();
+  D.stores.forEach(function(st,i){
+    if(SEL==="all"||SEL===st.banner||SEL==="s"+i) s.add(i);
+  });
+  return s;
+}
+function bannersInView(){
+  if(SEL==="all") return ["paknsave","newworld"];
+  if(SEL==="paknsave"||SEL==="newworld") return [SEL];
+  return [D.stores[+SEL.slice(1)].banner];
+}
+function inView(storeIdx){return storeSet().has(storeIdx)}
+
+/* ---------- 统计 ---------- */
+function stat(sku,day,banner){
+  var arr=D.prices[sku]&&D.prices[sku][day];
+  if(!arr) return null; // 当天没有这个规格的数据
+  var set=storeSet(), total=0;
+  D.stores.forEach(function(st,i){if(set.has(i)&&st.banner===banner) total++});
+  var es=arr.filter(function(e){return set.has(e[0])&&D.stores[e[0]].banner===banner});
+  var o={n:es.length,total:total,es:es,mode:null,min:null,max:null,promos:{}};
+  if(!es.length) return o;
+  var cnt={};es.forEach(function(e){cnt[e[1]]=(cnt[e[1]]||0)+1});
+  o.mode=+Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]||a-b})[0];
+  o.min=Math.min.apply(null,es.map(function(e){return e[1]}));
+  o.max=Math.max.apply(null,es.map(function(e){return e[1]}));
+  es.forEach(function(e){if(e[3]){o.promos[e[3]]=(o.promos[e[3]]||0)+1}});
+  return o;
+}
+function prevDay(day){var i=D.meta.days.indexOf(day);return i>0?D.meta.days[i-1]:null}
+function chgHtml(cur,prev,big){
+  if(cur==null&&prev==null) return '<span class="flat">—</span>';
+  if(cur==null) return '<span class="up">▲ 未上架</span>'.replace("▲ ","");
+  if(prev==null) return '<span class="flat">新增监控</span>';
+  var d=Math.round((cur-prev)*100)/100;
+  if(d===0) return '<span class="flat">持平</span>';
+  var pct=prev?(d/prev*100):0, s=(d>0?"▲ +":"▼ −")+"$"+Math.abs(d).toFixed(2)+" ("+(d>0?"+":"−")+Math.abs(pct).toFixed(1)+"%)";
+  return '<span class="'+(d>0?"up":"down")+'">'+s+'</span>';
+}
+function comparableCur(sku,banner,day){var s=stat(sku,day,banner);return s}
+
+/* ---------- 折线图 ---------- */
+function chart(series,days,opts){ // series: [{name,color,dash,vals[]}]
+  var W=360,H=150,L=42,R=14,T=12,B=22,id="c"+Math.random().toString(36).slice(2,7);
+  var all=[];series.forEach(function(s){s.vals.forEach(function(v){if(v!=null)all.push(v)})});
+  if(!all.length) return '<div class="empty">暂无价格数据</div>';
+  var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all);
+  if(hi-lo<0.01){lo-=0.5;hi+=0.5}else{var p=(hi-lo)*0.18;lo-=p;hi+=p}
+  if(lo<0)lo=0;
+  var n=days.length;
+  function X(i){return n===1?(L+(W-L-R)/2):L+(W-L-R)*i/(n-1)}
+  function Y(v){return T+(H-T-B)*(1-(v-lo)/(hi-lo))}
+  var g='';
+  for(var k=0;k<3;k++){var v=lo+(hi-lo)*k/2,y=Y(v);
+    g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#e8edf2"/><text x="'+(L-5)+'" y="'+(y+4)+'" font-size="10" fill="#8794a3" text-anchor="end">$'+v.toFixed(2)+'</text>'}
+  var step=Math.ceil(n/6);
+  days.forEach(function(d,i){if(i%step===0||i===n-1)g+='<text x="'+X(i)+'" y="'+(H-6)+'" font-size="10" fill="#8794a3" text-anchor="middle">'+shortDate(d)+'</text>'});
+  series.forEach(function(s){
+    var path='',started=false;
+    s.vals.forEach(function(v,i){if(v==null){started=false;return}path+=(started?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)+' ';started=true});
+    g+='<path d="'+path+'" fill="none" stroke="'+s.color+'" stroke-width="'+(s.dash?1.6:2.4)+'"'+(s.dash?' stroke-dasharray="5 4" opacity=".75"':'')+' stroke-linejoin="round"/>';
+    s.vals.forEach(function(v,i){if(v==null)return;
+      g+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(s.dash?2.2:3.2)+'" fill="'+(s.dash?'#fff':s.color)+'" stroke="'+s.color+'" stroke-width="1.5"/>'});
+    if(!s.dash){var li=-1;s.vals.forEach(function(v,i){if(v!=null)li=i});
+      if(li>=0)g+='<text x="'+Math.min(X(li)+0,W-R)+'" y="'+(Y(s.vals[li])-7)+'" font-size="11" font-weight="700" fill="'+s.color+'" text-anchor="'+(li===n-1&&n>1?'end':'middle')+'">$'+s.vals[li].toFixed(2)+'</text>'}
+  });
+  g+='<line class="cur" x1="0" x2="0" y1="'+T+'" y2="'+(H-B)+'" stroke="#9aa7b5" stroke-dasharray="3 3" style="display:none"/>';
+  var meta=encodeURIComponent(JSON.stringify({days:days,series:series.map(function(s){return {name:s.name,color:s.color,dash:!!s.dash,vals:s.vals}}),L:L,R:R,W:W}));
+  return '<svg class="ch" viewBox="0 0 '+W+' '+H+'" data-m="'+meta+'">'+g+'</svg>';
+}
+function attachCharts(root){
+  var tip=$("tip");
+  root.querySelectorAll("svg.ch").forEach(function(svg){
+    var m=JSON.parse(decodeURIComponent(svg.getAttribute("data-m")));
+    function move(ev){
+      var r=svg.getBoundingClientRect(),cx=(ev.touches?ev.touches[0].clientX:ev.clientX);
+      var x=(cx-r.left)/r.width*m.W,n=m.days.length,best=0,bd=1e9;
+      for(var i=0;i<n;i++){var xi=n===1?(m.L+(m.W-m.L-m.R)/2):m.L+(m.W-m.L-m.R)*i/(n-1);var dd=Math.abs(xi-x);if(dd<bd){bd=dd;best=i}}
+      var xi2=n===1?(m.L+(m.W-m.L-m.R)/2):m.L+(m.W-m.L-m.R)*best/(n-1);
+      var cur=svg.querySelector(".cur");cur.setAttribute("x1",xi2);cur.setAttribute("x2",xi2);cur.style.display="";
+      var h='<b>'+cnDate(m.days[best])+'</b>';
+      m.series.forEach(function(s){h+='<br><span style="color:'+(s.dash?'#cfd8e2':s.color)+'">●</span> '+esc(s.name)+'：'+(s.vals[best]==null?'无':'$'+s.vals[best].toFixed(2))});
+      tip.innerHTML=h;tip.style.display="block";
+      var tx=cx+14,ty=(ev.touches?ev.touches[0].clientY:ev.clientY)-10;
+      tip.style.left=Math.min(tx,window.innerWidth-tip.offsetWidth-8)+"px";tip.style.top=Math.max(4,ty)+"px";
+    }
+    function leave(){tip.style.display="none";svg.querySelector(".cur").style.display="none"}
+    svg.addEventListener("mousemove",move);svg.addEventListener("mouseleave",leave);
+    svg.addEventListener("touchstart",move,{passive:true});svg.addEventListener("touchmove",move,{passive:true});svg.addEventListener("touchend",leave);
+  });
+}
+
+/* ---------- 总览表 ---------- */
+function sparkline(sku,banner){
+  var vals=D.meta.days.map(function(d){var s=stat(sku,d,banner);return s&&s.mode});
+  var pts=vals.filter(function(v){return v!=null});
+  if(pts.length<1) return "";
+  var lo=Math.min.apply(null,pts),hi=Math.max.apply(null,pts);if(hi===lo){lo-=.5;hi+=.5}
+  var w=70,h=22,n=vals.length,path="",st=false;
+  vals.forEach(function(v,i){if(v==null){st=false;return}
+    var x=n===1?w/2:3+(w-6)*i/(n-1),y=3+(h-6)*(1-(v-lo)/(hi-lo));path+=(st?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)+" ";st=true});
+  return '<svg width="'+w+'" height="'+h+'" style="vertical-align:middle"><path d="'+path+'" fill="none" stroke="'+COL[banner]+'" stroke-width="1.8"/></svg>';
+}
+function renderWatch(){
+  var day=D.meta.latest_day,pv=prevDay(day),bs=bannersInView();
+  var h='<table><thead><tr><th>规格</th>';
+  bs.forEach(function(b){h+='<th style="color:'+COL[b]+'">'+BNAME[b]+' 常见价</th><th>较前一天</th><th>走势</th>'});
+  h+='<th>在售门店</th></tr></thead><tbody>';
+  [["own","HBay"],["competitor","竞品"]].forEach(function(g){
+    h+='<tr class="sec"><td colspan="'+(2+bs.length*3)+'">'+g[1]+'</td></tr>';
+    D.skus.filter(function(s){return s.role===g[0]}).forEach(function(s){
+      h+='<tr><td><a href="#sku-'+s.key+'">'+esc(s.label)+'</a></td>';
+      var tot=0,all=0;
+      bs.forEach(function(b){
+        var c=stat(s.key,day,b),p=pv?stat(s.key,pv,b):null;
+        h+='<td><b>'+(c&&c.mode!=null?money(c.mode):'<span class="flat">未上架</span>')+'</b></td>';
+        h+='<td>'+chgHtml(c&&c.mode,p&&p.mode)+'</td><td>'+sparkline(s.key,b)+'</td>';
+        if(c){tot+=c.n;all+=c.total}
+      });
+      h+='<td>'+tot+' / '+all+'</td></tr>';
+    });
+  });
+  $("watch").innerHTML=h+'</tbody></table>';
+}
+
+/* ---------- 规格卡片 ---------- */
+function blockHtml(sku,banner,day,pv,single){
+  var c=stat(sku.key,day,banner),p=pv?stat(sku.key,pv,banner):null;
+  var h='<div class="blk" style="--c:'+COL[banner]+'"><div class="ban">'+BNAME[banner]+(single?'':' 常见价')+'</div>';
+  if(!c||c.n===0){
+    h+='<div class="px flat" style="font-size:20px">当天未上架</div><div class="chg">'+(p&&p.n?'<span class="up">前一天还在售 '+(single?money(p.mode):p.n+' 家')+'</span>':'<span class="flat">—</span>')+'</div>';
+    h+='<div class="meta">在售 0 / '+(c?c.total:'—')+' 家</div></div>';return h;
+  }
+  h+='<div class="px">'+money(c.mode)+'</div><div class="chg">'+chgHtml(c.mode,p&&p.mode)+'</div>';
+  if(!single){
+    h+='<div class="meta">在售 '+c.n+' / '+c.total+' 家'+(c.min!==c.max?' · 最低 '+money(c.min)+' 最高 '+money(c.max):' · 全部同价')+'</div>';
+    if(p&&p.n!=null&&p.total) {var dn=c.n-p.n;if(dn!==0)h+='<div class="meta">在售门店较前一天 '+(dn>0?'+':'−')+Math.abs(dn)+' 家</div>'}
+  }
+  var pk=Object.keys(c.promos);
+  if(pk.length){
+    h+='<div class="pm">'+pk.sort(function(a,b){return c.promos[b]-c.promos[a]}).slice(0,2).map(function(k){return esc(k)+(single?'':'：'+c.promos[k]+' 家')}).join('；')+'</div>';
+  }
+  return h+'</div>';
+}
+function storeTable(sku){
+  var days=D.meta.days.slice(-7),latest=D.meta.latest_day;
+  var rows=[];
+  D.stores.forEach(function(st,i){
+    if(!inView(i)) return;
+    var vals=days.map(function(d){
+      var arr=D.prices[sku.key]&&D.prices[sku.key][d];
+      if(!arr) return undefined;
+      var e=arr.find(function(x){return x[0]===i});
+      return e?{p:e[1],m:e[2],pr:e[3]}:null;
+    });
+    rows.push({i:i,st:st,vals:vals});
+  });
+  var last=function(r){return r.vals[r.vals.length-1]};
+  rows.sort(function(a,b){
+    if(a.st.banner!==b.st.banner)return a.st.banner<b.st.banner?-1:1;
+    var x=last(a),y=last(b);var px=x?x.p:1e9,py=y?y.p:1e9;
+    return px-py||a.st.short.localeCompare(b.st.short);
+  });
+  var h='<div class="stbl"><table><thead><tr><th>门店</th>'+days.map(function(d){return '<th>'+shortDate(d)+'</th>'}).join('')+'<th>较前一天</th></tr></thead><tbody>';
+  rows.forEach(function(r){
+    var n=r.vals.length,cur=r.vals[n-1],prv=n>1?r.vals[n-2]:undefined;
+    h+='<tr><td><span class="dot" style="background:'+COL[r.st.banner]+'"></span>'+esc(r.st.short)+'</td>';
+    r.vals.forEach(function(v,j){
+      var before=j>0?r.vals[j-1]:undefined,chg=j>0&&v!==undefined&&before!==undefined&&((v&&v.p)!==(before&&before.p));
+      if(v===undefined) h+='<td class="na">无数据</td>';
+      else if(v===null) h+='<td class="na'+(chg?' chg1':'')+'">未上架</td>';
+      else h+='<td class="'+(chg?'chg1':'')+'" title="'+esc(v.pr||'')+'">'+money(v.p)+(v.pr?' <span class="promo">★</span>':'')+'</td>';
+    });
+    h+='<td>'+(cur===undefined?'—':chgHtml(cur&&cur.p,prv===undefined?null:(prv&&prv.p)))+'</td></tr>';
+  });
+  return h+'</tbody></table></div><div class="note" style="margin:4px 0 0">★ = 当天有促销或会员价（鼠标停在价格上可看详情）。黄底 = 与前一天不同。</div>';
+}
+function cardHtml(sku){
+  var day=D.meta.latest_day,pv=prevDay(day),bs=bannersInView(),days=D.meta.days;
+  var single=SEL.charAt(0)==="s"&&/^s\d+$/.test(SEL);
+  var h='<div class="card" id="sku-'+sku.key+'"><h3>'+esc(sku.label)+'</h3><div class="cap">'+(sku.role==="own"?"HBay 自己的规格":"竞品"+(sku.compares_to?"，对比 "+esc(labelOf(sku.compares_to)):""))+(sku.note?" · "+esc(sku.note):"")+'</div>';
+  h+='<div class="cols'+(bs.length===1?' one':'')+'">'+bs.map(function(b){return blockHtml(sku,b,day,pv,single)}).join('')+'</div>';
+  if(sku.compares_to){
+    var parts=[];
+    bs.forEach(function(b){
+      var c=stat(sku.key,day,b),o=stat(sku.compares_to,day,b);
+      if(c&&o&&c.mode!=null&&o.mode!=null){
+        var d=Math.round((c.mode-o.mode)*100)/100;
+        parts.push(BNAME[b]+'：'+(d===0?'与 HBay 同价':'比 HBay '+(d>0?'贵 ':'便宜 ')+'$'+Math.abs(d).toFixed(2)));
+      }
+    });
+    if(parts.length)h+='<div class="vs">对比 '+esc(labelOf(sku.compares_to))+'　'+parts.join('　')+'</div>';
+  }
+  var ser=[];
+  bs.forEach(function(b){ser.push({name:sku.label+' · '+BNAME[b],color:COL[b],vals:days.map(function(d){var s=stat(sku.key,d,b);return s&&s.mode!=null?s.mode:null})})});
+  if(sku.compares_to)bs.forEach(function(b){ser.push({name:labelOf(sku.compares_to)+' · '+BNAME[b],color:COL[b],dash:true,vals:days.map(function(d){var s=stat(sku.compares_to,d,b);return s&&s.mode!=null?s.mode:null})})});
+  h+=chart(ser,days);
+  h+='<details data-sku="'+sku.key+'"><summary>各门店价格（展开）</summary><div class="body"></div></details></div>';
+  return h;
+}
+function labelOf(k){var s=D.skus.find(function(x){return x.key===k});return s?s.label:k}
+
+/* ---------- 变动日志 ---------- */
+var ROLE="all";
+function evClass(t){return {delisted:"b-r",price_up:"b-r",member_up:"b-r",listed:"b-g",price_down:"b-g",member_down:"b-g"}[t]||"b-b"}
+function renderLog(){
+  var days=D.meta.days.slice().reverse(),h='';
+  var chips=[["all","全部"],["own","HBay"],["competitor","竞品"]];
+  $("chips").innerHTML=chips.map(function(c){return '<button class="chip'+(ROLE===c[0]?' on':'')+'" data-r="'+c[0]+'">'+c[1]+'</button>'}).join('');
+  var roleOf={};D.skus.forEach(function(s){roleOf[s.key]=s.role});
+  var set=storeSet();
+  var storeByKey={};D.stores.forEach(function(s,i){storeByKey[s.banner+"|"+s.short]=i});
+  days.forEach(function(d,idx){
+    var ev=D.changes[d];
+    h+='<details class="day"'+(idx===0?' open':'')+'><summary>'+cnDate(d)+'<span>';
+    if(ev==null){h+='首日，作为对比起点</span></summary><div class="empty">这是第一天的数据，没有前一天可比。</div></details>';return}
+    var f=ev.filter(function(e){return (ROLE==="all"||roleOf[e.sku]===ROLE)&&set.has(storeByKey[e.banner+"|"+e.store])});
+    h+=f.length?('共 '+f.length+' 处变动'):'无变动';h+='</span></summary>';
+    if(!f.length)h+='<div class="empty">'+(ev.length?'当前筛选条件下没有变动（全部共 '+ev.length+' 处）':'与前一天相比，价格和上下架都没有变化。')+'</div>';
+    f.forEach(function(e){
+      h+='<div class="ev"><span class="badge '+evClass(e.type)+'">'+esc(e.word)+'</span><b>'+esc(labelOf(e.sku))+'</b><span class="who"><span class="dot" style="background:'+COL[e.banner]+'"></span>'+BNAME[e.banner]+' '+esc(e.store)+'</span><span>'+esc(e.text)+'</span></div>';
+    });
+    h+='</details>';
+  });
+  $("log").innerHTML=h;
+}
+
+/* ---------- 重点关注：HBay 600ml 和 1.5L 未上架门店 ---------- */
+var LISTING_SKUS=["hbay-24x600ml","hbay-1.5l","hbay-6x1.5l"];
+function listingState(sku,day,i){ // listed / not_listed / unknown / nodata
+  var L=D.listing&&D.listing.by_day&&D.listing.by_day[day]&&D.listing.by_day[day][sku];
+  if(L){
+    if(L.listed.indexOf(i)>=0)return "listed";
+    if(L.not_listed.indexOf(i)>=0)return "not_listed";
+    return "unknown";
+  }
+  var arr=D.prices[sku]&&D.prices[sku][day];
+  if(!arr)return "nodata"; // 旧版数据且当天没有这个规格
+  return arr.some(function(e){return e[0]===i})?"listed":"not_listed";
+}
+function listingDay(sku,day){
+  var set=storeSet(),o={listed:0,not_listed:0,unknown:0,nodata:0,by:{}};
+  ["paknsave","newworld"].forEach(function(b){o.by[b]={total:0,listed:0,not_listed:[],unknown:[]}});
+  D.stores.forEach(function(st,i){
+    if(!set.has(i))return;
+    var s=listingState(sku,day,i),bb=o.by[st.banner];
+    o[s]++;bb.total++;
+    if(s==="listed")bb.listed++;
+    else if(s==="not_listed")bb.not_listed.push(st.short);
+    else bb.unknown.push(st.short);
+  });
+  o.total=o.listed+o.not_listed+o.unknown+o.nodata;
+  ["paknsave","newworld"].forEach(function(b){o.by[b].not_listed.sort();o.by[b].unknown.sort()});
+  return o;
+}
+function listingTrend(sku,days){
+  var W=320,H=120,L=30,R=16,T=16,B=22,n=days.length;
+  var vals=days.map(function(d){var o=listingDay(sku,d);return (o.nodata===o.total)?null:o.listed});
+  var tot=listingDay(sku,D.meta.latest_day).total||50;
+  function X(i){return n===1?(L+(W-L-R)/2):L+(W-L-R)*i/(n-1)}
+  function Y(v){return T+(H-T-B)*(1-v/tot)}
+  var g='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="#dde4eb"/>'
+    +'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(tot)+'" y2="'+Y(tot)+'" stroke="#e8edf2" stroke-dasharray="3 3"/>'
+    +'<text x="'+(L-5)+'" y="'+(Y(0)+4)+'" font-size="10" fill="#8794a3" text-anchor="end">0</text>'
+    +'<text x="'+(L-5)+'" y="'+(Y(tot)+4)+'" font-size="10" fill="#8794a3" text-anchor="end">'+tot+'</text>';
+  var step=Math.ceil(n/6);
+  days.forEach(function(d,i){if(i%step===0||i===n-1)g+='<text x="'+X(i)+'" y="'+(H-5)+'" font-size="10" fill="#8794a3" text-anchor="middle">'+shortDate(d)+'</text>'});
+  var path='',started=false;
+  vals.forEach(function(v,i){if(v==null){started=false;return}path+=(started?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)+' ';started=true});
+  g+='<path d="'+path+'" fill="none" stroke="#1f4fa3" stroke-width="2.2" stroke-linejoin="round"/>';
+  vals.forEach(function(v,i){if(v==null)return;
+    g+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3.2" fill="#fff" stroke="#1f4fa3" stroke-width="1.6"><title>'+esc(cnDate(days[i])+' 已上架 '+v+' 家')+'</title></circle>'
+      +'<text x="'+X(i)+'" y="'+(Y(v)-7)+'" font-size="11" font-weight="700" fill="#1f4fa3" text-anchor="middle">'+v+'</text>'});
+  return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block">'+g+'</svg>';
+}
+function renderListing(){
+  var day=D.meta.latest_day,pv=prevDay(day),bs=bannersInView(),days=D.meta.days;
+  if(D.listing&&D.listing.title)$("listingTitle").firstChild.nodeValue="重点关注："+D.listing.title+" ";
+  if(D.listing&&D.listing.note)$("listingNote").textContent=D.listing.note;
+  var prevWord="前一天";
+  if(pv){var gap=(pd(day)-pd(pv))/86400000;if(gap!==1)prevWord="上次"}
+  var skus=(D.listing&&D.listing.skus)||LISTING_SKUS;
+  var h='';
+  skus.forEach(function(sku){
+    var o=listingDay(sku,day),p=pv?listingDay(sku,pv):null;
+    var miss=o.not_listed;
+    h+='<div class="lcard"><h3>'+esc(labelOf(sku))+'</h3>';
+    h+='<div class="lbig">已上架 <b>'+o.listed+'</b> / '+o.total+' 家'+(miss?'<span class="miss">未上架 '+miss+' 家</span>':'')+(o.unknown+o.nodata?'<span class="flat" style="margin-left:8px;font-size:13px">另有 '+(o.unknown+o.nodata)+' 家本次没有查到数据</span>':'')+'</div>';
+    h+='<div class="lprog"><div style="width:'+(o.total?Math.round(100*o.listed/o.total):0)+'%"></div></div>';
+    bs.forEach(function(b){
+      var bb=o.by[b],name=BNAME[b],line;
+      if(bb.unknown.length===bb.total&&bb.total){line=name+'：'+bb.total+' 家本次都没有查到数据'}
+      else if(!bb.not_listed.length&&!bb.unknown.length){line='<span class="bn">'+name+'</span>：全部 '+bb.total+' 家都已上架'}
+      else if(bb.not_listed.length===bb.total){line='<span class="bn">'+name+' 全部 '+bb.total+' 家都没上架</span>'}
+      else{line='<span class="bn">'+name+' 未上架 '+bb.not_listed.length+' 家</span>：'+esc(bb.not_listed.join('、'))}
+      if(bb.unknown.length&&bb.unknown.length!==bb.total)line+='（另有 '+bb.unknown.length+' 家本次没有查到数据：'+esc(bb.unknown.join('、'))+'）';
+      h+='<div class="lban"><span class="dot" style="background:'+COL[b]+'"></span>'+line+'</div>';
+    });
+    if(p){
+      var parts=[];
+      [["listed","新上架"],["not_listed","新下架"]].forEach(function(k){
+        var names=[];
+        bs.forEach(function(b){
+          var want=k[0]==="listed"?"listed":"not_listed",was=k[0]==="listed"?"not_listed":"listed";
+          D.stores.forEach(function(st,i){
+            if(!inView(i)||st.banner!==b)return;
+            if(listingState(sku,pv,i)===was&&listingState(sku,day,i)===want)names.push(BNAME[b]+' '+st.short);
+          });
+        });
+        if(names.length)parts.push(k[1]+' '+names.length+' 家（'+esc(names.join('、'))+'）');
+      });
+      h+='<div class="lchg">较'+prevWord+'：'+(parts.length?parts.join('；'):'上架情况没有变化')+'</div>';
+    }
+    h+='<div class="ltrend"><div class="cap">已上架门店数（家）</div>'+listingTrend(sku,days)+'</div>';
+    h+='</div>';
+  });
+  $("listingGrid").innerHTML=h;
+}
+
+/* ---------- 总渲染 ---------- */
+function renderAll(){
+  var m=D.meta,day=m.latest_day;
+  var run=m.runs[day];
+  $("hdr").innerHTML='最新数据：<b>'+cnDate(day)+'</b> · 抓取于 '+run.timestamp.slice(11,16)+'（新西兰时间） · 奥克兰 '+m.scope.stores+' 家门店（Pak\'nSave '+m.scope.paknsave+' / New World '+m.scope.newworld+'） · 已记录 '+m.days.length+' 天';
+  $("fstores").textContent=m.scope.stores;$("fupd").textContent=m.generated_at.replace(" (NZ)","");
+  var ev=D.changes[day]||[],roleOf={};D.skus.forEach(function(s){roleOf[s.key]=s.role});
+  var own=ev.filter(function(e){return roleOf[e.sku]==="own"}).length,cmp=ev.length-own;
+  $("summary").innerHTML=D.changes[day]==null?'<div class="pill"><div class="n">基线</div><div class="t">首日数据，下一天开始对比</div></div>':
+    '<div class="pill"><div class="n">'+ev.length+'</div><div class="t">'+shortDate(day)+' 较前一天变动</div></div><div class="pill"><div class="n">'+own+'</div><div class="t">HBay 的变动</div></div><div class="pill"><div class="n">'+cmp+'</div><div class="t">竞品的变动</div></div>';
+  renderListing();
+  renderWatch();
+  var oh='',ch='';
+  D.skus.forEach(function(s){if(s.role==="own")oh+=cardHtml(s);else ch+=cardHtml(s)});
+  $("ownGrid").innerHTML=oh;$("compGrid").innerHTML=ch;
+  attachCharts(document);
+  document.querySelectorAll("details[data-sku]").forEach(function(dt){
+    dt.addEventListener("toggle",function(){if(dt.open&&!dt.dataset.done){dt.dataset.done=1;
+      dt.querySelector(".body").innerHTML=storeTable(D.skus.find(function(s){return s.key===dt.dataset.sku}))}});
+  });
+  renderLog();
+}
+function buildSelect(){
+  var h='<option value="all">全部奥克兰门店（'+D.meta.scope.stores+' 家）</option><option value="paknsave">只看 Pak\'nSave（'+D.meta.scope.paknsave+' 家）</option><option value="newworld">只看 New World（'+D.meta.scope.newworld+' 家）</option>';
+  ["paknsave","newworld"].forEach(function(b){
+    h+='<optgroup label="单店 · '+BNAME[b]+'">';
+    D.stores.forEach(function(s,i){if(s.banner===b)h+='<option value="s'+i+'">'+esc(s.short)+'</option>'});
+    h+='</optgroup>';
+  });
+  $("storeSel").innerHTML=h;
+}
+$("storeSel").addEventListener("change",function(){SEL=this.value;renderAll()});
+$("chips").addEventListener("click",function(e){var b=e.target.closest("button");if(b){ROLE=b.dataset.r;renderLog()}});
+
+function load(){
+  var bust="?t="+Math.floor(Date.now()/60000);
+  return Promise.all(DATA_URLS.map(function(u){
+    return fetch(u+(u.indexOf("http")===0?bust:""),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(){return null});
+  })).then(function(rs){
+    var ok=rs.filter(Boolean);
+    if(!ok.length)throw new Error("no data");
+    ok.sort(function(a,b){return a.meta.latest_day<b.meta.latest_day?1:-1}); // 日期更新的优先，同日期保持线上数据优先
+    return ok[0];
+  });
+}
+load().then(function(d){D=d;buildSelect();renderAll()}).catch(function(){
+  $("hdr").textContent="数据加载失败";$("err").style.display="block";$("err").textContent="暂时读不到价格数据，请稍后刷新页面。";
+});
+</script>
+</body>
+</html>
